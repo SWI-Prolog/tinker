@@ -1515,6 +1515,26 @@ function el(sel, ...content) {
   return elem;
 }
 
+/**
+ * Map a colour from an ANSI escape sequence (the xterm palette, see
+ * `prolog.js` of the WASM version) or one of the colours used by
+ * Tinker's own messages to the CSS variable `--tk-ansi-N`, such that
+ * console output follows the light/dark theme.  Other colours are
+ * returned unmodified.
+ */
+const ansi_index =
+      { "#000000": 0, "#cd0000": 1, "#00cd00": 2, "#cdcd00": 3,
+	"#0000ee": 4, "#cd00cd": 5, "#00cdcd": 6, "#e5e5e5": 7,
+	"#7f7f7f": 8, "#ff0000": 9, "#00ff00":10, "#ffff00":11,
+	"#5c5cff":12, "#ff00ff":13, "#00ffff":14, "#ffffff":15,
+	"red": 1, "green": 2, "blue": 4, "#800": 1, "#888": 8, "#0f0": 10
+      };
+
+function themeColor(color) {
+  const i = ansi_index[color.toLowerCase()];
+  return i === undefined ? color : `var(--tk-ansi-${i}, ${color})`;
+}
+
 function loadCSS(url)
 { const link = document.createElement("link");
   link.type = "text/css";
@@ -1929,9 +1949,9 @@ export class Console {
       node = document.createElement('span');
       if ( sgr ) {
 	if ( sgr.color )
-	  node.style.color = sgr.color;
+	  node.style.color = themeColor(sgr.color);
 	if ( sgr.background_color )
-	  node.background_color.color = sgr.background_color;
+	  node.style.backgroundColor = themeColor(sgr.background_color);
 	if ( sgr.bold )
 	  node.classList.add("bold");
 	if ( sgr.underline )

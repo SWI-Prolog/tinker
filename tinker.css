@@ -1,6 +1,97 @@
 :root {
     --margin: 10px;
+
+    /* Colours as light-dark(Light, Dark) pairs.  The page follows the
+       browser preference unless theme.js sets data-theme="light" or
+       data-theme="dark" on <html>.  The dark values follow the dark
+       theme of SWI-Prolog's IDE tools (library(theme/dark)). */
+    color-scheme: light dark;
+    --tk-text:           light-dark(#000000, #e8e6e3);
+    --tk-bg:             light-dark(#ffffff, #1e1e1e);
+    --tk-border:         light-dark(#000000, #555555);
+    --tk-muted:          light-dark(#666666, #a0a0a0);
+    --tk-hover:          light-dark(#000000, #ffffff);
+    --tk-link:           light-dark(#0000ee, #60cdff);
+    --tk-link-visited:   light-dark(#551a8b, #c58af9);
+    --tk-accent:         light-dark(#0000ff, #60cdff);
+    --tk-query-header:   light-dark(#add8e6, #1e3a5c);
+    --tk-engine-header:  light-dark(#ade6d8, #1e4a4a);
+    --tk-answer-even:    light-dark(#eeeeee, #2b2b2b);
+    --tk-gutter:         light-dark(#eeeeee, #2b2b2b);
+    --tk-gutter-hover:   light-dark(#dddddd, #454545);
+    --tk-search-match:   light-dark(yellow,  #806000);
+    --tk-trace-call:     light-dark(#88ddff, #1e3a5c);
+    --tk-trace-exit:     light-dark(#00ff00, #1e4620);
+    --tk-trace-fail:     light-dark(#ff8787, #6a2020);
+    --tk-trace-redo:     light-dark(#ffff00, #5c5000);
+    --tk-trace-exception:light-dark(#ff00ff, #4a1e4a);
+
+    /* ANSI (SGR) colours of console output, see Console.print().
+       Light: the xterm palette, dark: the dark Epilog palette. */
+    --tk-ansi-0:  light-dark(#000000, #8a8a8a);
+    --tk-ansi-1:  light-dark(#cd0000, #ff3030);
+    --tk-ansi-2:  light-dark(#00cd00, #32cd32);
+    --tk-ansi-3:  light-dark(#cdcd00, #daa520);
+    --tk-ansi-4:  light-dark(#0000ee, #4f9be0);
+    --tk-ansi-5:  light-dark(#cd00cd, #ba55d3);
+    --tk-ansi-6:  light-dark(#00cdcd, #00ced1);
+    --tk-ansi-7:  light-dark(#e5e5e5, #d3d3d3);
+    --tk-ansi-8:  light-dark(#7f7f7f, #8a8a8a);
+    --tk-ansi-9:  light-dark(#ff0000, #ff4500);
+    --tk-ansi-10: light-dark(#00ff00, #32cd32);
+    --tk-ansi-11: light-dark(#ffff00, #f0e68c);
+    --tk-ansi-12: light-dark(#5c5cff, #1e90ff);
+    --tk-ansi-13: light-dark(#ff00ff, #ee82ee);
+    --tk-ansi-14: light-dark(#00ffff, #00ffff);
+    --tk-ansi-15: light-dark(#ffffff, #fffafa);
 }
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+body {
+    color: var(--tk-text);
+    background: var(--tk-bg);
+}
+:where(a:link)    { color: var(--tk-link); }
+:where(a:visited) { color: var(--tk-link-visited); }
+
+/* Theme switch.  theme.js handles the button; the icon shows the
+   current choice: auto (no data-theme), light or dark. */
+
+button.theme-toggle {
+    position: absolute;
+    top: var(--margin);
+    right: calc(var(--margin) + 130px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 28px;
+    padding: 0;
+    color: var(--tk-text);
+    background: transparent;
+    border: 1px solid var(--tk-gutter-hover);
+    border-radius: 6px;
+    cursor: pointer;
+}
+button.theme-toggle:hover,
+button.theme-toggle:focus-visible { background: var(--tk-gutter); }
+button.theme-toggle svg {
+    display: none;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+button.theme-toggle svg.theme-auto path.fill { fill: currentColor; }
+:root:not([data-theme]) button.theme-toggle svg.theme-auto,
+:root[data-theme="light"] button.theme-toggle svg.theme-light,
+:root[data-theme="dark"]  button.theme-toggle svg.theme-dark
+{ display: block; }
 
 html {
     height: 100%;
@@ -63,17 +154,17 @@ div.tinker-source {
     width: 100%;
     padding: 5px;
     overflow: auto; display: flex; flex-direction: column-reverse;
-    border: 1px solid black;
+    border: 1px solid var(--tk-border);
 }
 .tinker-scroll-start-at-top { flex: 1 1 0%; }
 
 .source-files button, .source-files select { height: 26px; }
-.source-files select option.url { color: blue; }
+.source-files select option.url { color: var(--tk-accent); }
 .source-files .create-file { display: none; }
 .tinker-source.create-file .source-files .create-file { display: inline; }
 
 .editor-wrapper {
-    border: 1px solid black;
+    border: 1px solid var(--tk-border);
     padding: 1px;
     position: relative;
     flex-grow: 1;
@@ -118,7 +209,7 @@ button.tinker-query-run > span {
 }
 
 button.tinker-query-run {
-    color: blue;
+    color: var(--tk-accent);
 }
 
 .tinker-more, .tinker-trace { margin-left: 3ex; }
@@ -137,7 +228,7 @@ button.tinker-query-run {
 .tinker-input input { flex-grow: 1; margin-left: 10px;}
 
 .tinker-keyboard:focus { outline: 0px; }
-.tinker-keyboard > span { color: #888; font-style: italic; font-size: 90%; }
+.tinker-keyboard > span { color: var(--tk-ansi-8); font-style: italic; font-size: 90%; }
 
 .tinker-console-output {
     font-family: monospace;
@@ -157,15 +248,15 @@ div.write { display: contents; }
 
 div.query-header, span.prompt { font-weight: bold; }
 div.query-header span.query-prompt { margin-right: 1ex; }
-.query-header { margin-top: 5px; padding: 3px 0px; display: block; background-color: #add8e6;}
-.tinker-query.engine .query-header { background: #ade6d8; }
-.query-answer:nth-child(even) { background-color: #eee; }
+.query-header { margin-top: 5px; padding: 3px 0px; display: block; background-color: var(--tk-query-header);}
+.tinker-query.engine .query-header { background: var(--tk-engine-header); }
+.query-answer:nth-child(even) { background-color: var(--tk-answer-even); }
 
 .tinker-query, .query-answer { position: relative; }
 span.query-buttons { position: absolute; right: 5px; top: 1px; padding: 0px; margin: 0px;
-		     cursor: pointer; color: #666}
+		     cursor: pointer; color: var(--tk-muted)}
 span.query-buttons > span { margin-left: 0.5ex; border: 1px;}
-span.query-buttons > span:hover { color: black; border: 1px solid black;}
+span.query-buttons > span:hover { color: var(--tk-hover); border: 1px solid var(--tk-hover);}
 .tinker-query.collapsed > .query-answers { display: none; }
 .tinker-query span.query-collapse:before { content: "\1401" }
 .tinker-query.collapsed span.query-collapse:before { content: "\1405" }
@@ -186,10 +277,10 @@ span.exch-files input.upload-file { display: none; }
 span.exch-files.upload-armed input.upload-file { display: inline; }
 
 .CodeMirror-search-match {
-  background-color: yellow;
+  background-color: var(--tk-search-match);
 }
-.CodeMirror-trace-call      { background-color: #8df !important; }
-.CodeMirror-trace-exit      { background-color: #0f0 !important; }
-.CodeMirror-trace-fail      { background-color: #ff8787 !important; }
-.CodeMirror-trace-redo      { background-color: #ff0 !important; }
-.CodeMirror-trace-exception { background-color: #f0f !important; }
+.CodeMirror-trace-call      { background-color: var(--tk-trace-call) !important; }
+.CodeMirror-trace-exit      { background-color: var(--tk-trace-exit) !important; }
+.CodeMirror-trace-fail      { background-color: var(--tk-trace-fail) !important; }
+.CodeMirror-trace-redo      { background-color: var(--tk-trace-redo) !important; }
+.CodeMirror-trace-exception { background-color: var(--tk-trace-exception) !important; }
